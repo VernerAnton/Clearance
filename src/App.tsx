@@ -265,7 +265,7 @@ export function App() {
 
   return (
     <div
-      className={`app${side ? ' side' : ''}`}
+      className={`app${side ? ' side' : ''}${settings.wrapLines ? ' wrap-code' : ''}`}
       ref={appRef}
       style={{ '--rail-w': `${layout.railWidth}px`, '--chat-w': `${layout.chatWidth}px` } as CSSProperties}
     >

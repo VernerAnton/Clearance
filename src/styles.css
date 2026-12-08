@@ -268,6 +268,15 @@ body.resizing-y, body.resizing-y * { cursor: row-resize !important; }
 .msg code { font-family: var(--font-code); font-size: 0.88em; background: var(--grid); padding: 1px 5px; border-radius: 4px; }
 pre.code-block { position: relative; background: var(--ed-bg); color: var(--ed-ink); padding: 24px 12px 10px; border-radius: 8px; overflow-x: auto; margin: 0.6em 0; font-family: var(--font-code); font-size: 0.85rem; }
 pre.code-block code { background: none; padding: 0; color: inherit; font-size: inherit; }
+pre.code-block .cl { display: block; }
+pre.code-block .cl:empty::after { content: '\200b'; }
+/* Wrap long lines on: chat code wraps like the editor, continuation rows hanging under the line's indent. */
+.wrap-code pre.code-block { white-space: pre-wrap; overflow-wrap: anywhere; }
+.wrap-code pre.code-block .cl { padding-left: calc(var(--hang) * 1ch); text-indent: calc(var(--hang) * -1ch); }
+/* Wrap off: it scrolls sideways, so show a thin scrollbar (they're hidden elsewhere) to say so. */
+pre.code-block { scrollbar-width: thin; scrollbar-color: var(--ed-dim) transparent; }
+pre.code-block::-webkit-scrollbar { display: block; height: 6px; }
+pre.code-block::-webkit-scrollbar-thumb { background: var(--ed-dim); border-radius: 3px; }
 pre.code-block .lang { position: absolute; top: 5px; right: 10px; font-size: 0.72rem; opacity: 0.7; font-family: var(--font-ui); }
 .chip { display: inline-block; font-size: 0.74rem; border: 1px solid var(--line); border-radius: 99px; padding: 1px 9px; margin: 0 6px 8px 0; color: var(--ink-soft); }
 .chip.fallback, .chip.guard { border-color: var(--red); color: var(--red); }
