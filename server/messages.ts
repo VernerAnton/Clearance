@@ -17,7 +17,7 @@ export function fenceFor(text: string): string {
 
 /** The rule line for this mode and level, as in the header and in retry notes. */
 export function ruleFor(req: Pick<ChatRequest, 'mode' | 'level'>, rules: ClearanceRules): string {
-  return modeById(req.mode).hasLevels ? `Clearance ${req.level}: ${rules.levels[req.level]}` : rules.explain;
+  return modeById(req.mode).hasLevels ? `Clearance ${req.level}: ${rules.levels[req.level]}` : rules.modes[req.mode];
 }
 
 /** The context header the app puts in front of the learner's message. */

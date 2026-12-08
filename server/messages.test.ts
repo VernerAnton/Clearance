@@ -46,6 +46,9 @@ describe('contextHeader', () => {
     const explain = contextHeader(request({ mode: 'explain', level: 4 }), rules);
     expect(explain).toContain('[Mode: Explain | No clearance levels.');
     expect(explain).not.toContain('Clearance 4');
+    const chat = contextHeader(request({ mode: 'chat', level: 5 }), rules);
+    expect(chat).toContain('[Mode: Chat | No clearance levels. A conversation');
+    expect(chat).not.toContain('Clearance 5');
   });
 
   it('adds the pasted exercise, fenced, before the code', () => {

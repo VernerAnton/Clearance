@@ -105,7 +105,7 @@ export function Rail({ mode, level, levelResets, resetNote, onMode, onLevel, onN
             {levelResets ? 'Resets to 1 after every message.' : 'Stays until you change it.'}
           </p>
         ) : (
-          <p className="hint">Explain mode has no clearance levels.</p>
+          <p className="hint">{current.label} mode has no clearance levels.</p>
         )}
         <p className="reset-note" aria-live="polite">
           {resetNote}

@@ -83,8 +83,8 @@ describe('runGuarded', () => {
     expect(logged[0]).toMatch(/unreadable/);
   });
 
-  it('skips the judge at Clearance 3-5 and in Explain mode', async () => {
-    for (const over of [{ level: 3 }, { level: 5 }, { mode: 'explain' as const, level: 1 }]) {
+  it('skips the judge at Clearance 3-5 and in Explain and Chat mode', async () => {
+    for (const over of [{ level: 3 }, { level: 5 }, { mode: 'explain' as const, level: 1 }, { mode: 'chat' as const, level: 1 }]) {
       const { deps, calls } = fakeDeps(['```pseudo\nloop\n```']);
       const res = await runGuarded(request(over), deps);
       expect(res.fallback).toBe(false);

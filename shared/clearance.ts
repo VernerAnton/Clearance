@@ -6,6 +6,7 @@ export const MODES = [
   { id: 'planning', label: 'Planning', icon: '📋', plain: 'You have a goal, not a start', hasLevels: true },
   { id: 'review', label: 'Review', icon: '🔍', plain: 'It works; make it better', hasLevels: true },
   { id: 'explain', label: 'Explain', icon: '💡', plain: 'Understand some code', hasLevels: false },
+  { id: 'chat', label: 'Chat', icon: '💬', plain: 'Just talk it through, no grading', hasLevels: false },
   { id: 'challenge', label: 'Challenge', icon: '🎯', plain: 'Get a mission to practise', hasLevels: true },
 ] as const;
 

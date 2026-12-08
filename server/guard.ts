@@ -43,7 +43,7 @@ export function findFences(text: string): Fence[] {
 /**
  * The code check. Returns why the draft fails, or null if it passes.
  * Clearance 1-2: no code blocks at all. Clearance 3: only blocks tagged `pseudo`.
- * Clearance 4-5 and Explain mode: anything goes.
+ * Clearance 4-5 and modes without levels (Explain, Chat): anything goes.
  */
 export function codeCheck(draft: string, level: number, hasLevels: boolean): string | null {
   if (!hasLevels || level >= 4) return null;

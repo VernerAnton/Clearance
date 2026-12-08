@@ -36,7 +36,7 @@ Visual direction: dark code area (as in the mockup) with a neon accent for the c
 
 ## 3. Modes
 
-Debug, Planning, Review, Explain, Challenge. Behavior is defined in `prompts/tutor-system.md`. Explain has no levels. Mode is chosen in the UI and sent with every message.
+Debug, Planning, Review, Explain, Challenge, Chat. Behavior is defined in `prompts/tutor-system.md`. Explain and Chat have no levels. Chat (added in Phase 7) is for talking an idea through: no Signal score, no grading. Mode is chosen in the UI and sent with every message.
 
 ## 4. Message flow
 

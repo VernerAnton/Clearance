@@ -157,7 +157,7 @@ export function SideBar({ mode, level, resetNote, onMode, onLevel, onNewMission,
         }
       />
       <Notch
-        label={hasLevels ? `Clearance ${level}: ${levelInfo(level).name}, for your next message` : 'Explain mode has no clearance levels'}
+        label={hasLevels ? `Clearance ${level}: ${levelInfo(level).name}, for your next message` : `${current.label} mode has no clearance levels`}
         face={<span className="notch-level">{hasLevels ? `L${level}` : 'L–'}</span>}
         flashKey={hasLevels ? String(level) : '-'}
         menu={(close) =>
@@ -183,7 +183,7 @@ export function SideBar({ mode, level, resetNote, onMode, onLevel, onNewMission,
               </button>
             ))
           ) : (
-            <p className="notch-empty">Explain mode has no clearance levels.</p>
+            <p className="notch-empty">{current.label} mode has no clearance levels.</p>
           )
         }
       />
